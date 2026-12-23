@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="100" fill="#160d2b"/>
+<path d="M75 160 L160 225 L256 80 L352 225 L437 160 L390 350 L122 350 Z" fill="#FFD700" stroke="#FFF0A0" stroke-width="15" stroke-linejoin="round"/>
+<circle cx="75" cy="145" r="28" fill="#FFD700"/>
+<circle cx="256" cy="65" r="30" fill="#FFD700"/>
+<circle cx="437" cy="145" r="28" fill="#FFD700"/>
+<path d="M120 385 H392 V430 H120 Z" fill="#FFD700"/>
+<text x="256" y="475" font-size="35" font-weight="bold" fill="#FFD700" text-anchor="middle">EARNING</text>
+</svg>
