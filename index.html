@@ -1,77 +1,270 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EARNING APPLICATION</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#160d2b;color:white;font-family:Arial,sans-serif}
-header{background:#28134b;padding:20px;text-align:center;color:#f5cc70}
-nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-.hero{text-align:center;padding:55px 15px}
-h1,h2{color:#f5cc70}
-p{color:#ddd;line-height:1.7}
-.card{background:#302052;margin:18px auto;padding:22px;border-radius:18px;max-width:650px;text-align:center}
-.btn{display:inline-block;background:#f5cc70;color:#28134b;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;margin:8px}
-.app{background:#211438;border:1px solid #735b91;margin:15px 0;padding:20px;border-radius:15px}
-footer{text-align:center;padding:25px;color:#ddd}
+header{background:#28134b;padding:22px;text-align:center;border-bottom:2px solid gold}
+h1{color:gold;margin:0}
+header p{color:#ddd}
+nav{display:flex;justify-content:center;gap:18px;padding:15px;flex-wrap:wrap}
+a{color:gold;text-decoration:none}
+.container{max-width:850px;margin:auto;padding:15px}
+.section{background:#281a40;padding:18px;border-radius:14px;margin:15px 0}
+h2{color:gold}
+.card{background:#392653;padding:16px;border-radius:12px;margin:12px 0}
+.card h3{color:gold;margin-top:0}
+button{background:gold;color:#21113a;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;margin:5px;cursor:pointer}
+input,textarea{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid gold;background:#160d2b;color:white}
+textarea{min-height:75px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#bbb}
 </style>
 </head>
 <body>
+
 <header>
-<h2>👑 EARNING APPLICATION</h2>
-<nav>
-<a href="#home">হোম</a>
-<a href="#about">আমাদের সম্পর্কে</a>
-<a href="#apps">Applications</a>
-<a href="#contact">যোগাযোগ</a>
-</nav>
+<h1>👑 EARNING APPLICATION</h1>
+<p>Find Useful Earning Applications</p>
 </header>
 
-<section class="hero" id="home">
-<h1>EARNING APPLICATION</h1>
-<p>অনলাইন অ্যাপ্লিকেশন ও ডিজিটাল পরিষেবার তথ্য এক জায়গায়।</p>
-<a class="btn" href="#apps">সকল অ্যাপ দেখুন</a>
+<nav>
+<a href="#home">Home</a>
+<a href="#apps">Applications</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+<section class="section" id="home">
+<h2>Welcome!</h2>
+<p>Welcome to EARNING APPLICATION. এখানে বিভিন্ন অ্যাপ্লিকেশনের তথ্য ও লিংক পাওয়া যাবে।</p>
 </section>
 
-<section class="card" id="about">
-<h2>আমাদের সম্পর্কে</h2>
-<p>এখানে বিভিন্ন অ্যাপ্লিকেশন ও অনলাইন পরিষেবার তথ্য এবং লিংক পাবেন।</p>
+<section class="section" id="apps">
+<h2>📱 Applications</h2>
+<div id="appList">Loading applications...</div>
 </section>
 
-<section class="card" id="apps">
-<h2>📱 APPLICATION LIST</h2>
-<p>আমাদের অ্যাপ্লিকেশন সংগ্রহ</p>
+<section class="section" id="about">
+<h2>About Us</h2>
+<p>EARNING APPLICATION is a platform for discovering useful applications.</p>
+</section>
 
-<div class="app">
-<h3>Application 1</h3>
-<p>এখানে প্রথম অ্যাপের বিবরণ লিখুন।</p>
-<a class="btn" href="https://example.com" target="_blank">Visit App</a>
+<section class="section" id="contact">
+<h2>Contact</h2>
+<p>For support, contact the website owner.</p>
+</section>
+
+<section class="section">
+<h2>🔐 Admin Panel</h2>
+<div id="loginArea">
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMessage"></p>
 </div>
 
-<div class="app">
-<h3>Application 2</h3>
-<p>এখানে দ্বিতীয় অ্যাপের বিবরণ লিখুন।</p>
-<a class="btn" href="https://example.com" target="_blank">Download App</a>
+<div id="adminArea" class="hidden">
+<p>Admin logged in successfully.</p>
+<input id="appName" placeholder="Application Name">
+<textarea id="appDescription" placeholder="Application Description"></textarea>
+<input id="appLink" type="url" placeholder="Application Link (https://...)">
+<button onclick="saveApp()">Save Application</button>
+<button onclick="logout()">Logout</button>
+<p id="adminMessage"></p>
 </div>
-
-<div class="app">
-<h3>Application 3</h3>
-<p>এখানে তৃতীয় অ্যাপের বিবরণ লিখুন।</p>
-<a class="btn" href="https://example.com" target="_blank">Visit App</a>
+</section>
 </div>
-
-<p>নতুন অ্যাপ যোগ করতে HTML কোডে নতুন app কার্ড তৈরি করে নাম ও লিংক পরিবর্তন করুন।</p>
-</section>
-
-<section class="card" id="contact">
-<h2>যোগাযোগ করুন</h2>
-<p>WhatsApp: +91 98741 67025</p>
-<a class="btn" href="https://wa.me/919874167025">WhatsApp Message</a>
-</section>
 
 <footer>© 2026 EARNING APPLICATION</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC4afQqLj8NiOwuNmro5ERZINE97dS49Kk",
+  authDomain: "earning-application-ccbe1.firebaseapp.com",
+  projectId: "earning-application-ccbe1",
+  storageBucket: "earning-application-ccbe1.firebasestorage.app",
+  messagingSenderId: "369316260479",
+  appId: "1:369316260479:web:658afdf31bd0be83caed4a",
+  measurementId: "G-5EJL9RV68M"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const ADMIN_EMAIL = "skkaiyum9@gmail.com";
+let editingId = null;
+
+function safeText(value) {
+  return String(value || "");
+}
+
+function validLink(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function loadApps() {
+  db.collection("applications").onSnapshot(snapshot => {
+    const list = document.getElementById("appList");
+    list.replaceChildren();
+
+    if (snapshot.empty) {
+      list.textContent = "No applications added yet.";
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      const name = data.name || data.Name || "Untitled Application";
+      const description = data.description || "";
+      const link = data.link || data.Link || "";
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = name;
+
+      const desc = document.createElement("p");
+      desc.textContent = description;
+
+      card.append(title, desc);
+
+      if (validLink(link)) {
+        const open = document.createElement("a");
+        open.href = link;
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+        open.textContent = "Open Application";
+        card.append(open);
+      }
+
+      if (auth.currentUser &&
+          auth.currentUser.email === ADMIN_EMAIL) {
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.onclick = () => editApp(doc.id, name, description, link);
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.onclick = () => deleteApp(doc.id);
+
+        card.append(edit, del);
+      }
+
+      list.append(card);
+    });
+  }, error => {
+    document.getElementById("appList").textContent =
+      "Could not load applications. Check Firebase Firestore Rules.";
+  });
+}
+
+function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  auth.signInWithEmailAndPassword(email, password)
+    .then(result => {
+      if (result.user.email !== ADMIN_EMAIL) {
+        return auth.signOut().then(() => {
+          throw new Error("This account is not an admin.");
+        });
+      }
+    })
+    .catch(error => {
+      document.getElementById("loginMessage").textContent =
+        error.message;
+    });
+}
+
+function logout() {
+  auth.signOut();
+}
+
+auth.onAuthStateChanged(user => {
+  const isAdmin = user && user.email === ADMIN_EMAIL;
+  document.getElementById("loginArea").classList.toggle("hidden", !!isAdmin);
+  document.getElementById("adminArea").classList.toggle("hidden", !isAdmin);
+  loadApps();
+});
+
+async function saveApp() {
+  if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) {
+    alert("Admin login required.");
+    return;
+  }
+
+  const name = document.getElementById("appName").value.trim();
+  const description = document.getElementById("appDescription").value.trim();
+  const link = document.getElementById("appLink").value.trim();
+
+  if (!name || !description || !validLink(link)) {
+    alert("Enter a name, description and valid http/https link.");
+    return;
+  }
+
+  const data = {
+    name,
+    description,
+    link,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try {
+    if (editingId) {
+      await db.collection("applications").doc(editingId).update(data);
+    } else {
+      data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection("applications").add(data);
+    }
+
+    editingId = null;
+    document.getElementById("appName").value = "";
+    document.getElementById("appDescription").value = "";
+    document.getElementById("appLink").value = "";
+    document.getElementById("adminMessage").textContent = "Saved successfully!";
+  } catch (error) {
+    document.getElementById("adminMessage").textContent = error.message;
+  }
+}
+
+function editApp(id, name, description, link) {
+  editingId = id;
+  document.getElementById("appName").value = name;
+  document.getElementById("appDescription").value = description;
+  document.getElementById("appLink").value = link;
+  document.getElementById("adminMessage").textContent = "Editing application.";
+  document.getElementById("adminArea").scrollIntoView();
+}
+
+async function deleteApp(id) {
+  if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
+  if (!confirm("Delete this application?")) return;
+
+  try {
+    await db.collection("applications").doc(id).delete();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+loadApps();
+</script>
 </body>
 </html>
