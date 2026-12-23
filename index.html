@@ -265,6 +265,16 @@ async function deleteApp(id) {
 }
 
 loadApps();
+</script> 
+<link rel="manifest" href="/earning-application/manifest.json">
+<meta name="theme-color" content="#28134b">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/earning-application/service-worker.js");
+  });
+}
 </script>
 </body>
 </html>
